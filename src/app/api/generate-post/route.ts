@@ -8,7 +8,7 @@ export async function POST(req: NextRequest) {
   const prompt = `以下のキーワードを含むSNS投稿文を生成してください: ${keywords.join(", ")}`;
 
   const chat = await openai.chat.completions.create({
-    model: "gpt-4",
+    model: "gpt-5.4",
     messages: [{ role: "user", content: prompt }],
   });
 

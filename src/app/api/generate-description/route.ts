@@ -48,13 +48,13 @@ export async function POST(req: NextRequest) {
       .join("\n");
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-4", // 既存と同じ。必要なら環境変数で差し替え可
+      model: "gpt-5.4", // 既存と同じ。必要なら環境変数で差し替え可
       messages: [
         { role: "system", content: system },
         { role: "user", content: user },
       ],
       temperature: 0.8,
-      max_tokens: 300, // 日本語150文字相当の余裕
+      max_completion_tokens: 300, // 日本語150文字相当の余裕
     });
 
     const description = completion.choices?.[0]?.message?.content?.trim() ?? "";
